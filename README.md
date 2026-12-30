@@ -50,7 +50,8 @@ at:
 - Handling frequent edits to medium-to-large texts.  Even on texts that are
   multiple gigabytes large, edits are measured in single-digit microseconds.
 - Handling Unicode correctly.  It is impossible to create invalid utf8 through
-  Ropey, and all Unicode line endings are correctly tracked including CRLF.
+  Ropey, and all Unicode line endings are correctly tracked with the default
+  features enabled, including CRLF.
 - Having flat, predictable performance characteristics.  Ropey will never be
   the source of hiccups or stutters in your software.
 
@@ -89,7 +90,13 @@ Ropey knows about line breaks, allowing you to index into and iterate over
 lines of text.
 
 The line breaks Ropey recognizes are also configurable at build time via
-feature flags.  See Ropey's documentation for details.
+feature flags. LF and CRLF are always recognized; `cr_lines` also recognizes CR,
+and `unicode_lines` (enabled by default) recognizes the other Unicode line
+breaks as well. Disabling default features also disables SIMD acceleration, so
+explicitly enable `simd` if you want to keep it. See the
+[line break documentation](https://docs.rs/ropey/latest/ropey/#a-note-about-line-breaks)
+and [SIMD documentation](https://docs.rs/ropey/latest/ropey/#a-note-about-simd-acceleration)
+for details.
 
 ### Rope slices
 
